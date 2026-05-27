@@ -1,0 +1,9 @@
+{
+  "ignore": [
+    "cookies.json",
+    "ig_session/*",
+    "*.test.js",
+    "node_modules"
+  ],
+  "delay": "2500"
+}

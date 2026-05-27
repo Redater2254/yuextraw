@@ -1,0 +1,62 @@
+{
+  "name": "yuextraw",
+  "version": "1.0.0",
+  "description": "Instagram Comment Picker App",
+  "main": "main.js",
+  "author": "Your Name",
+  "scripts": {
+    "start": "electron .",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev": "concurrently \"npm run dev:frontend\" \"electron .\"",
+    "build:frontend": "npm run build --prefix frontend",
+    "dist": "npm run build:frontend && electron-builder",
+    "install-all": "npm install && npm install --prefix backend && npm install --prefix frontend",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "build": {
+    "appId": "com.yuextraw.app",
+    "productName": "yuextraw",
+    "directories": {
+      "output": "dist_electron"
+    },
+    "files": [
+      "main.js",
+      "backend/index.js",
+      "backend/scraper.js",
+      "frontend/dist/**/*",
+      "package.json",
+      "node_modules/**/*",
+      "!node_modules/@playwright/browser-firefox",
+      "!node_modules/@playwright/browser-webkit",
+      "!**/*.map",
+      "!**/*.md",
+      "!**/docs/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "yuextraw"
+    },
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/playwright/**/*"
+    ]
+  },
+  "keywords": [],
+  "license": "ISC",
+  "dependencies": {
+    "concurrently": "^9.2.1",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "playwright": "^1.59.1"
+  },
+  "devDependencies": {
+    "electron": "^41.2.2",
+    "electron-builder": "^24.13.3"
+  }
+}
